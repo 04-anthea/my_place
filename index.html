@@ -3,322 +3,746 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WeChat Workspace — Tencent Cloud Thâm Quyến</title>
+  <title>Workspace — Ôn Tĩnh Âm</title>
   <style>
-    :root { --bg:#ededed; --panel:#f7f7f7; --green:#07c160; --bubble-me:#95ec69; --border:#e5e7eb; --text:#111827; --muted:#6b7280; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); height:100vh; display:flex; overflow:hidden; }
-    .sidebar { width:330px; min-width:280px; background:#fff; border-right:1px solid var(--border); display:flex; flex-direction:column; }
-    .sidebar-top { padding:12px; border-bottom:1px solid var(--border); display:flex; gap:8px; align-items:center; }
-    .sidebar-top input { flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:6px; outline:none; }
-    .btn { padding:8px 11px; border:1px solid var(--border); border-radius:6px; background:#fff; cursor:pointer; font-size:12px; font-weight:600; }
-    .btn-primary { background:var(--green); color:#fff; border-color:var(--green); }
-    .chat-list { flex:1; overflow-y:auto; }
-    .section-label { padding:8px 12px 4px; font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-    .row { display:flex; gap:10px; padding:10px 12px; cursor:pointer; border-bottom:1px solid #f3f4f6; align-items:center; }
-    .row.active { background:#e5e7eb; }
-    .avatar { width:38px; height:38px; border-radius:8px; background:#07c160; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; flex-shrink:0; }
-    .row-meta { min-width:0; flex:1; }
-    .row-title { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .row-sub { font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
-    .main { flex:1; display:flex; flex-direction:column; min-width:0; background:#f5f5f5; }
-    .header { min-height:58px; padding:8px 16px; background:var(--panel); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-    .header-badges { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-    .badge { font-size:11px; padding:3px 8px; border-radius:999px; background:#e5e7eb; color:#374151; }
-    .messages { flex:1; overflow-y:auto; padding:16px 20px; display:flex; flex-direction:column; gap:12px; background-position:center; }
-    .msg-row { display:flex; flex-direction:column; max-width:74%; }
-    .msg-row.me { align-self:flex-end; align-items:flex-end; }
-    .msg-row.other { align-self:flex-start; align-items:flex-start; }
-    .msg-sender { font-size:11px; color:var(--muted); margin-bottom:3px; }
-    .bubble { padding:9px 13px; border-radius:10px; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.06); font-size:14px; line-height:1.45; word-break:break-word; }
-    .msg-row.me .bubble { background:var(--bubble-me); }
-    .bubble img { max-width:190px; max-height:190px; border-radius:8px; display:block; object-fit:contain; }
-    .react-bar { display:flex; gap:4px; margin-top:4px; opacity:.35; transition:.15s; flex-wrap:wrap; }
-    .msg-row.other:hover .react-bar { opacity:1; }
-    .react-btn { border:1px solid #e5e7eb; background:#fff; border-radius:999px; padding:1px 6px; font-size:11px; cursor:pointer; }
-    .react-btn.active { border-color:var(--green); background:#ecfdf5; }
-    .composer { background:var(--panel); border-top:1px solid var(--border); padding:10px 14px; display:flex; flex-direction:column; gap:8px; }
-    .toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-    .input-row { display:flex; gap:8px; }
-    .input-row input { flex:1; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:#fff; }
-    .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:50; }
-    .modal { width:100%; max-width:400px; background:#fff; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px; }
-    .modal input { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:6px; }
-    .status-note { font-size:11px; color:var(--muted); }
+    :root {
+      --rail: #141414;
+      --rail-hover: #262626;
+      --rail-active: #343434;
+      --bg: #f3f3f3;
+      --surface: #ffffff;
+      --panel: #fafafa;
+      --border: #e2e2e2;
+      --text: #111111;
+      --muted: #666666;
+      --bubble-me: #1c1c1c;
+      --bubble-me-text: #ffffff;
+      --bubble-other: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Thanh menu dọc */
+    .rail {
+      width: 60px;
+      background: var(--rail);
+      color: #d4d4d4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .me-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #111111;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      border: 1px solid #404040;
+    }
+    .rail-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: #b3b3b3;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+    }
+    .rail-btn:hover { background: var(--rail-hover); color: #fff; }
+    .rail-btn.active { background: var(--rail-active); color: #fff; }
+    .rail-spacer { flex: 1; }
+
+    /* Sidebar danh sách */
+    .sidebar {
+      width: 310px;
+      min-width: 250px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar-top {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    .sidebar-top input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--text);
+      outline: none;
+    }
+    .btn {
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn:hover { background: #f0f0f0; }
+    .btn-dark {
+      background: #141414;
+      color: #fff;
+      border-color: #141414;
+    }
+    .btn-dark:hover { background: #2b2b2b; }
+
+    .list-scroll { flex: 1; overflow-y: auto; }
+    .section-label {
+      padding: 9px 12px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid #f2f2f2;
+      align-items: center;
+    }
+    .row:hover { background: #f7f7f7; }
+    .row.active { background: #e8e8e8; }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #222222;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .avatar.group { background: #525252; }
+    .row-meta { min-width: 0; flex: 1; }
+    .row-title {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    /* Khung chính */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--bg);
+    }
+    .header {
+      min-height: 58px;
+      padding: 8px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sub { font-size: 12px; color: var(--muted); }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background-size: cover;
+      background-position: center;
+    }
+    .msg-row { display: flex; flex-direction: column; max-width: 72%; }
+    .msg-row.me { align-self: flex-end; align-items: flex-end; }
+    .msg-row.other { align-self: flex-start; align-items: flex-start; }
+    .msg-sender { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .bubble {
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: var(--bubble-other);
+      border: 1px solid #e6e6e6;
+      font-size: 14px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .msg-row.me .bubble {
+      background: var(--bubble-me);
+      color: var(--bubble-me-text);
+      border-color: var(--bubble-me);
+    }
+    .bubble img {
+      max-width: 200px;
+      max-height: 200px;
+      border-radius: 8px;
+      display: block;
+      object-fit: contain;
+    }
+    .react-bar {
+      display: flex;
+      gap: 4px;
+      margin-top: 4px;
+      opacity: .45;
+      transition: .15s;
+      flex-wrap: wrap;
+    }
+    .msg-row.other:hover .react-bar { opacity: 1; }
+    .react-btn {
+      border: 1px solid #dcdcdc;
+      background: #fff;
+      color: #111;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .react-btn.active { background: #141414; color: #fff; border-color: #141414; }
+
+    .composer {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .input-row { display: flex; gap: 8px; }
+    .input-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* Các trang phụ (Moments / Danh bạ / Nhóm / Cài đặt) */
+    .page-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .page-view.active { display: flex; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+      padding: 14px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+    .modal label { font-size: 12px; font-weight: 600; color: #333; display: flex; flex-direction: column; gap: 4px; }
+    .modal input, .modal select, .modal textarea {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .media-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      background: #fafafa;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .media-card:hover { border-color: #141414; }
+    .media-card img { width: 74px; height: 74px; object-fit: contain; border-radius: 6px; }
   </style>
 </head>
 <body>
+  <!-- Menu dọc -->
+  <nav class="rail">
+    <div class="me-avatar" title="Ôn Tĩnh Âm">ÔT</div>
+    <button class="rail-btn active" data-view="chat" type="button">💬<span>Chat</span></button>
+    <button class="rail-btn" data-view="moments" type="button">◔<span>Moments</span></button>
+    <button class="rail-btn" data-view="contacts" type="button">👤<span>Danh bạ</span></button>
+    <button class="rail-btn" data-view="groups" type="button">👥<span>Nhóm</span></button>
+    <div class="rail-spacer"></div>
+    <button class="rail-btn" data-view="settings" type="button">⚙<span>Cài đặt</span></button>
+  </nav>
+
+  <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-top">
-      <input id="searchInput" type="text" placeholder="Tìm người hoặc nhóm..." />
-      <button id="btnNewGroup" class="btn btn-primary" type="button">+ Nhóm</button>
+      <input id="searchInput" type="text" placeholder="Tìm kiếm..." />
+      <button id="btnQuickAdd" class="btn btn-dark" type="button">+</button>
     </div>
-    <div id="chatList" class="chat-list"></div>
+    <div id="sideList" class="list-scroll"></div>
   </aside>
 
-  <main class="main">
-    <header class="header">
-      <div>
-        <div id="chatTitle" style="font-weight:700;font-size:15px;">Chọn cuộc trò chuyện</div>
-        <div id="chatSub" class="status-note"></div>
-      </div>
-      <div class="header-badges">
-        <span id="toneBadge" class="badge"></span>
-        <button id="btnStyle" class="btn" type="button">Biệt danh & nền</button>
-        <button id="btnKey" class="btn" type="button">API Key</button>
-      </div>
-    </header>
-
-    <div id="messages" class="messages"></div>
-
-    <div class="composer">
-      <div class="toolbar">
-        <button id="btnGif" class="btn" type="button">GIF / Sticker</button>
-        <label class="btn" style="margin:0;">
-          Delay rep:
-          <select id="delaySelect" style="border:none;background:transparent;font-weight:600;">
-            <option value="400">Nhanh</option>
-            <option value="1500" selected>1-2s</option>
-            <option value="4000">Trễ nhẹ</option>
-          </select>
-        </label>
-        <span id="apiStatus" class="status-note">Chế độ: Tự động + chống lặp 429</span>
-      </div>
-      <div class="input-row">
-        <input id="msgInput" type="text" placeholder="Nhập tin nhắn... (Enter để gửi)" />
-        <button id="btnSend" class="btn btn-primary" type="button">Gửi</button>
+  <!-- Nội dung chính -->
+  <section class="main">
+    <!-- View Chat -->
+    <div id="view-chat" class="page-view active" style="padding:0;gap:0;">
+      <header class="header">
+        <div>
+          <div id="chatTitle" style="font-weight:700;font-size:15px;">Chọn cuộc trò chuyện</div>
+          <div id="chatSub" class="sub"></div>
+        </div>
+        <div class="header-actions">
+          <button id="btnEditChar" class="btn" type="button">Tùy chỉnh nhân vật</button>
+          <button id="btnStyle" class="btn" type="button">Biệt danh & nền</button>
+          <button id="btnKey" class="btn" type="button">API Key</button>
+        </div>
+      </header>
+      <div id="messages" class="messages"></div>
+      <div class="composer">
+        <div class="toolbar">
+          <button id="btnMedia" class="btn" type="button">Sticker / GIF</button>
+          <label class="btn" style="margin:0;">
+            Delay:
+            <select id="delaySelect" style="border:none;background:transparent;font-weight:600;">
+              <option value="400">Nhanh</option>
+              <option value="1500" selected>1-2s</option>
+              <option value="3500">Trễ nhẹ</option>
+            </select>
+          </label>
+          <span id="apiStatus" class="sub">Chế độ: Tự động + chống lặp 429</span>
+        </div>
+        <div class="input-row">
+          <input id="msgInput" type="text" placeholder="Nhắn tin với tư cách Ôn Tĩnh Âm..." />
+          <button id="btnSend" class="btn btn-dark" type="button">Gửi</button>
+        </div>
       </div>
     </div>
-  </main>
 
-  <div id="styleModal" class="modal-backdrop">
+    <!-- View Moments -->
+    <div id="view-moments" class="page-view">
+      <div class="card">
+        <strong>Đăng bài Moments (Ôn Tĩnh Âm)</strong>
+        <textarea id="momentText" rows="2" placeholder="Chia sẻ cập nhật công việc hoặc đời sống..."></textarea>
+        <div class="card-row">
+          <input id="momentImg" type="url" placeholder="Link ảnh đính kèm (tùy chọn)" style="flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:8px;" />
+          <button id="btnPostMoment" class="btn btn-dark" type="button">Đăng</button>
+        </div>
+      </div>
+      <div id="momentsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+
+    <!-- View Danh bạ -->
+    <div id="view-contacts" class="page-view">
+      <div class="card-row">
+        <strong style="font-size:16px;">Danh bạ nhân vật</strong>
+        <button id="btnAddChar" class="btn btn-dark" type="button">+ Thêm nhân vật</button>
+      </div>
+      <div id="contactsGrid" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+
+    <!-- View Nhóm -->
+    <div id="view-groups" class="page-view">
+      <div class="card-row">
+        <strong style="font-size:16px;">Nhóm & dự án</strong>
+        <button id="btnAddGroup" class="btn btn-dark" type="button">+ Tạo nhóm</button>
+      </div>
+      <div id="groupsGrid" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+
+    <!-- View Cài đặt -->
+    <div id="view-settings" class="page-view">
+      <div class="card">
+        <strong>Tài khoản chính</strong>
+        <div class="sub">Ôn Tĩnh Âm — Trưởng nhóm Khách hàng tài chính (Tencent Cloud Thâm Quyến)</div>
+      </div>
+      <div class="card">
+        <strong>Gemini API Key</strong>
+        <div class="card-row">
+          <input id="settingsKeyInput" type="password" placeholder="Dán API key..." style="flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:8px;" />
+          <button id="btnSaveSettingsKey" class="btn btn-dark" type="button">Lưu key</button>
+        </div>
+      </div>
+      <div class="card">
+        <strong>Dữ liệu cục bộ</strong>
+        <div class="card-row">
+          <span class="sub">Xóa cache v4 để khôi phục danh sách seed gốc.</span>
+          <button id="btnResetData" class="btn" type="button">Reset dữ liệu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Tùy chỉnh nhân vật / Thêm nhân vật -->
+  <div id="charModal" class="backdrop">
+    <div class="modal">
+      <strong id="charModalTitle">Tùy chỉnh nhân vật</strong>
+      <label>Tên hiển thị <input id="charName" type="text" /></label>
+      <label>Vai trò / Chức danh <input id="charRole" type="text" /></label>
+      <label>Sắc thái
+        <select id="charTone">
+          <option value="chi_viec">Chỉ nhắn việc</option>
+          <option value="tot">Tốt / Hỗ trợ</option>
+          <option value="quay_roi">Quấy rối ngoài giờ</option>
+          <option value="vo_duyen">Vô duyên</option>
+          <option value="cuop_cong">Cướp công</option>
+          <option value="gia_dinh">Gia đình</option>
+        </select>
+      </label>
+      <label>Xưng hô (dùng cho prompt AI & fallback) <input id="charPronoun" type="text" placeholder="vd: tôi – cậu / anh – em" /></label>
+      <div class="card-row" style="justify-content:flex-end;">
+        <button id="closeCharModal" class="btn" type="button">Hủy</button>
+        <button id="saveCharModal" class="btn btn-dark" type="button">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Biệt danh & nền -->
+  <div id="styleModal" class="backdrop">
     <div class="modal">
       <strong>Biệt danh & nền chat</strong>
-      <input id="nickInput" type="text" placeholder="Biệt danh hiển thị" />
-      <input id="bgInput" type="text" placeholder="Link ảnh nền (URL, có thể để trống)" />
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <label>Biệt danh <input id="nickInput" type="text" /></label>
+      <label>Link ảnh nền <input id="bgInput" type="url" placeholder="https://..." /></label>
+      <div class="card-row" style="justify-content:flex-end;">
         <button id="cancelStyle" class="btn" type="button">Hủy</button>
-        <button id="saveStyle" class="btn btn-primary" type="button">Lưu</button>
+        <button id="saveStyle" class="btn btn-dark" type="button">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Sticker / GIF -->
+  <div id="mediaModal" class="backdrop">
+    <div class="modal">
+      <div class="card-row">
+        <strong>Sticker & GIF</strong>
+        <button id="closeMedia" class="btn" type="button">✕</button>
+      </div>
+      <div id="mediaTabs" class="toolbar"></div>
+      <div id="mediaGrid" class="media-grid"></div>
+      <div class="input-row">
+        <input id="customMediaUrl" type="url" placeholder="Dán link sticker / GIF (.gif, .png, .webp)..." />
+        <button id="sendCustomMedia" class="btn btn-dark" type="button">Gửi</button>
       </div>
     </div>
   </div>
 
   <script>
   (() => {
-    const STORAGE_KEY = 'wx_clean_v2';
-    const RECENT_KEY = 'wx_recent_media_v2';
+    const STORAGE_KEY = 'wx_mono_v4';
+    const RECENT_KEY = 'wx_mono_recent_v4';
+    const ME = { id: 'u_me', name: 'Ôn Tĩnh Âm', role: 'Trưởng nhóm KH tài chính' };
     const EMOJIS = ['❤️','😂','😮','😢','👍','🔥'];
 
-    function svgBadge(bg, big, small) {
-      const raw = `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">
-        <rect rx="26" width="140" height="140" fill="${bg}"/>
-        <circle cx="114" cy="28" r="10" fill="rgba(255,255,255,.22)"/>
-        <text x="70" y="76" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="34" font-weight="800">${big}</text>
-        <text x="70" y="108" text-anchor="middle" fill="rgba(255,255,255,.92)" font-family="system-ui,sans-serif" font-size="14" font-weight="700">${small}</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(raw);
-    }
-
-    const STICKER_PACK = [
-      { label:'Chốt KPI', tag:'Công việc', url: svgBadge('#07c160','KPI','CHỐT') },
-      { label:'Đang kéo log', tag:'Công việc', url: svgBadge('#2563eb','LOG','ĐANG CHẠY') },
-      { label:'Deadline dí', tag:'Công việc', url: svgBadge('#dc2626','SLA','SẮP TỚI') },
-      { label:'Họp gấp', tag:'Công việc', url: svgBadge('#7c3aed','CALL','5 PHÚT') },
-      { label:'Đã nhận', tag:'Phản hồi', url: svgBadge('#059669','OK','ĐÃ RÕ') },
-      { label:'Hơi cấn', tag:'Phản hồi', url: svgBadge('#4b5563','?','SUY TƯ') },
-      { label:'Cà khịa nhẹ', tag:'Giải trí', url: svgBadge('#d97706','LOL','CÀ KHỊA') },
-      { label:'Trà sữa cứu đói', tag:'Giải trí', url: svgBadge('#db2777','MILK','TEA TIME') },
-      { label:'Đừng gọi em', tag:'Giải trí', url: svgBadge('#0891b2','OFF','NGHỈ PHÉP') }
-    ];
-
-    const GIF_PACK = [
-      { label:'Mèo gật đầu đồng ý', tag:'Phản hồi', url:'https://media.giphy.com/media/111ebonMs90YLu/giphy.gif' },
-      { label:'Cúi đầu nhận deadline', tag:'Công việc', url:'https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif' },
-      { label:'Bão tin nhắn ngoài giờ', tag:'Quấy rối', url:'https://media.giphy.com/media/3o7abldb0xuvAu5syI/giphy.gif' },
-      { label:'Vỗ tay mỉa mai', tag:'Cà khịa', url:'https://media.giphy.com/media/ytTYwIlbD1FBu/giphy.gif' },
-      { label:'Cháy máy server', tag:'Dự án', url:'https://media.giphy.com/media/xT5LMHxhOfscxPfIfm/giphy.gif' },
-      { label:'Ngủ gật chờ rep', tag:'Giải trí', url:'https://media.giphy.com/media/mk0ClXsaw7K2z2cgCF/giphy.gif' }
-    ];
+    // Bộ sticker / GIF theo cụm nền tảng (ưu tiên ảnh ổn định, có dự phòng)
+    const MEDIA_PACKS = {
+      messenger: [
+        { label: 'Thumb Up', url: 'https://em-content.zobj.net/source/facebook/355/thumbs-up_1f44d.png' },
+        { label: 'Heart Eyes', url: 'https://em-content.zobj.net/source/facebook/355/smiling-face-with-heart-eyes_1f60d.png' },
+        { label: 'Thinking', url: 'https://em-content.zobj.net/source/facebook/355/thinking-face_1f914.png' },
+        { label: 'Rolling Eyes', url: 'https://em-content.zobj.net/source/facebook/355/face-with-rolling-eyes_1f644.png' },
+        { label: 'Sweat Smile', url: 'https://em-content.zobj.net/source/facebook/355/grinning-face-with-sweat_1f605.png' },
+        { label: 'Fire', url: 'https://em-content.zobj.net/source/facebook/355/fire_1f525.png' }
+      ],
+      ig: [
+        { label: 'Sparkles', url: 'https://em-content.zobj.net/source/instagram/354/sparkles_2728.png' },
+        { label: 'Skull', url: 'https://em-content.zobj.net/source/instagram/354/skull_1f480.png' },
+        { label: 'Sob', url: 'https://em-content.zobj.net/source/instagram/354/loudly-crying-face_1f62d.png' },
+        { label: 'Salute', url: 'https://em-content.zobj.net/source/instagram/354/saluting-face_1fae1.png' },
+        { label: 'Melting', url: 'https://em-content.zobj.net/source/instagram/354/melting-face_1fae0.png' },
+        { label: 'Smirk', url: 'https://em-content.zobj.net/source/instagram/354/smirking-face_1f60f.png' }
+      ],
+      zalo: [
+        { label: 'OK Chốt', url: 'https://em-content.zobj.net/source/microsoft-teams/363/ok-hand_1f44c.png' },
+        { label: 'Vỗ Tay', url: 'https://em-content.zobj.net/source/microsoft-teams/363/clapping-hands_1f44f.png' },
+        { label: 'Cạn Lời', url: 'https://em-content.zobj.net/source/microsoft-teams/363/face-with-monocle_1f9d0.png' },
+        { label: 'Bất Lực', url: 'https://em-content.zobj.net/source/microsoft-teams/363/person-shrugging_1f937.png' },
+        { label: 'Cười Ra Nước Mắt', url: 'https://em-content.zobj.net/source/microsoft-teams/363/face-with-tears-of-joy_1f602.png' },
+        { label: 'Cảnh Báo', url: 'https://em-content.zobj.net/source/microsoft-teams/363/warning_26a0-fe0f.png' }
+      ],
+      gif: [
+        { label: 'Gật đầu', url: 'https://media.giphy.com/media/111ebonMs90YLu/giphy.gif' },
+        { label: 'Chốt deadline', url: 'https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif' },
+        { label: 'Bão tin nhắn', url: 'https://media.giphy.com/media/3o7abldb0xuvAu5syI/giphy.gif' },
+        { label: 'Mỉa mai', url: 'https://media.giphy.com/media/ytTYwIlbD1FBu/giphy.gif' },
+        { label: 'Cháy server', url: 'https://media.giphy.com/media/xT5LMHxhOfscxPfIfm/giphy.gif' },
+        { label: 'Chờ rep', url: 'https://media.giphy.com/media/mk0ClXsaw7K2z2cgCF/giphy.gif' }
+      ]
+    };
 
     const SEED_PEOPLE = [
-      { id:'u_ota', name:'Ôn Tĩnh Âm', role:'Trưởng nhóm KH tài chính', tone:'chi_viec', pronoun:'chị – em', seed:['Chốt lại KPI 3 dự án trước 17h nhé.','File đối soát ngân hàng đã đẩy lên drive chưa?'] },
-      { id:'u_ct',  name:'Cố Trạch', role:'Đồng nghiệp kỹ thuật', tone:'tot', pronoun:'tôi – cậu', seed:['Ừm, tôi đang rà log bên chứng khoán.','Cậu cần tôi kéo thêm dữ liệu nào không?'] },
-      { id:'u_byh', name:'Bành Dịch Hàn', role:'Phó phòng vận hành', tone:'quay_roi', pronoun:'anh – em', seed:['Em chưa rep tin từ 21h à? Nhắn lại cho anh ngay.','Mai vào sớm 30 phút, đừng viện cớ.'] },
-      { id:'u_tgh', name:'Trình Gia Hân', role:'Đồng nghiệp triển khai', tone:'vo_duyen', pronoun:'tui – bà', seed:['Ủa sao giờ này bà mới rep, tưởng nghỉ việc rồi á haha.','Tiện thể cho tui ké phần slide của bà luôn nha.'] },
-      { id:'u_bad', name:'Lâm Gia Minh', role:'PM dự án', tone:'cuop_cong', pronoun:'anh – em', seed:['Báo cáo lúc nãy anh gửi sếp rồi, ghi tên anh làm chủ trì luôn.','Phần em chỉ phụ thôi, để anh điều phối.'] },
-      { id:'u_otk', name:'Ôn Tử Khiêm', role:'Anh trai', tone:'gia_dinh', pronoun:'anh – em', seed:['Ăn tối chưa? Đừng thức khuya quá.','Cuối tuần về nhà ăn bánh xèo với ba mẹ không?'] },
-      { id:'u_tmd', name:'Tưởng Mộc Dao', role:'Mẹ', tone:'gia_dinh', pronoun:'mẹ – con', seed:['Nhớ mang áo khoác đi làm, trời tối lạnh đấy.','Hôm nào rảnh gọi mẹ nhé.'] },
-      { id:'u_ocs', name:'Ôn Cảnh Sâm', role:'Ba', tone:'gia_dinh', pronoun:'ba – con', seed:['Công việc bên Thâm Quyến ổn chứ con?','Giữ sức khỏe, đừng ôm hết việc vào người.'] }
+      { id:'u_ct',  name:'Cố Trạch', role:'Đồng nghiệp kỹ thuật', tone:'tot', pronoun:'tôi – cậu', seed:['Tôi đang rà log bên chứng khoán, cần kéo thêm dữ liệu gì không?'] },
+      { id:'u_byh', name:'Bành Dịch Hàn', role:'Phó phòng vận hành', tone:'quay_roi', pronoun:'anh – em', seed:['Sao chưa rep tin từ tối qua? Nhắn lại cho anh ngay.'] },
+      { id:'u_tgh', name:'Trình Gia Hân', role:'Đồng nghiệp triển khai', tone:'vo_duyen', pronoun:'tui – bà', seed:['Ủa giờ này bà mới rep á, cho tui ké phần slide luôn nha.'] },
+      { id:'u_bad', name:'Lâm Gia Minh', role:'PM dự án', tone:'cuop_cong', pronoun:'anh – em', seed:['Báo cáo lúc nãy anh gửi sếp rồi, để anh đứng tên chủ trì luôn.'] },
+      { id:'u_otk', name:'Ôn Tử Khiêm', role:'Anh trai', tone:'gia_dinh', pronoun:'anh – em', seed:['Ăn tối chưa? Cuối tuần có về nhà không?'] },
+      { id:'u_tmd', name:'Tưởng Mộc Dao', role:'Mẹ', tone:'gia_dinh', pronoun:'mẹ – con', seed:['Nhớ mang áo khoác đi làm nhé con.'] },
+      { id:'u_ocs', name:'Ôn Cảnh Sâm', role:'Ba', tone:'gia_dinh', pronoun:'ba – con', seed:['Công việc bên Thâm Quyến ổn chứ con?'] }
     ];
 
     const SEED_GROUPS = [
-      { id:'g_coord', name:'Nhóm điều phối dự án', topic:'Đồng bộ timeline Ngân hàng – Bảo hiểm – Chứng khoán', members:['u_ota','u_ct','u_byh','u_bad'] },
-      { id:'g_ops',   name:'Phòng Vận hành KH', topic:'Thông báo ca trực & SLA', members:['u_ota','u_byh','u_tgh'] },
-      { id:'g_fin',   name:'Nhóm KH tài chính', topic:'Phân ca trực 3 dự án', members:['u_ota','u_ct','u_bad'] },
-      { id:'g_bank',  name:'Dự án Ngân hàng', topic:'Đối soát giao dịch lõi', members:['u_ota','u_ct'] },
-      { id:'g_ins',   name:'Dự án Bảo hiểm', topic:'Cập nhật luồng bồi thường', members:['u_tgh','u_bad'] },
-      { id:'g_sec',   name:'Dự án Chứng khoán', topic:'Tối ưu độ trễ khớp lệnh', members:['u_ct','u_byh'] },
-      { id:'g_fam',   name:'Gia đình Ôn thị', topic:'Sinh hoạt gia đình', members:['u_otk','u_tmd','u_ocs'] }
+      { id:'g_coord', name:'Nhóm điều phối dự án', topic:'Ngân hàng – Bảo hiểm – Chứng khoán', members:['u_me','u_ct','u_byh','u_bad'] },
+      { id:'g_ops',   name:'Phòng Vận hành KH', topic:'Ca trực & SLA', members:['u_me','u_byh','u_tgh'] },
+      { id:'g_fin',   name:'Nhóm KH tài chính', topic:'Phân ca 3 dự án', members:['u_me','u_ct','u_bad'] },
+      { id:'g_bank',  name:'Dự án Ngân hàng', topic:'Đối soát lõi', members:['u_me','u_ct'] },
+      { id:'g_ins',   name:'Dự án Bảo hiểm', topic:'Luồng bồi thường', members:['u_me','u_tgh','u_bad'] },
+      { id:'g_sec',   name:'Dự án Chứng khoán', topic:'Độ trễ khớp lệnh', members:['u_me','u_ct','u_byh'] },
+      { id:'g_fam',   name:'Gia đình Ôn thị', topic:'Sinh hoạt gia đình', members:['u_me','u_otk','u_tmd','u_ocs'] }
     ];
 
     const TONE_POOLS = {
-      chi_viec: ['Đã ghi nhận, gửi link tài liệu vào thread này.','Cập nhật trạng thái: Đang xử lý, 15 phút nữa báo lại.','Bám đúng deadline nhé, không lan man.'],
-      tot:      ['Để tôi kiểm tra lại giúp cậu ngay.','Cậu nghỉ tay chút đi, phần này tôi giữ cho.','Ok, tôi đã lưu ghi chú rồi.'],
-      quay_roi: ['Sao chưa thấy phản hồi? Đang online mà.','Việc này không đợi được tới sáng mai đâu.','Rep ngắn gọn thôi, đừng im lặng.'],
-      vo_duyen: ['Haha nghe hài ghê á, mà chuyện đó sao tui chưa nghe?','Ơ thế rốt cuộc chốt chưa bà ơi?'],
-      cuop_cong:['Ý này hôm trước anh cũng gợi ý rồi còn gì.','Để anh trình bày lại với ban lãnh đạo cho mượt.'],
-      gia_dinh: ['Nhớ ăn uống đàng hoàng nhé.','Có chuyện gì khó thì cứ nói với nhà mình.']
+      chi_viec: ['Đã ghi nhận, gửi link vào thread này.', 'Cập nhật: đang xử lý, 15 phút nữa báo.', 'Bám đúng mốc bàn giao nhé.'],
+      tot: ['Để tôi kiểm tra lại giúp ngay.', 'Cậu nghỉ tay chút đi, phần này tôi giữ.', 'Đã lưu ghi chú rồi.'],
+      quay_roi: ['Đang online mà sao chưa phản hồi?', 'Việc này không đợi tới sáng đâu.', 'Rep ngắn gọn đi.'],
+      vo_duyen: ['Nghe hài ghê á, chuyện đó sao tui chưa biết?', 'Chốt chưa bà ơi?'],
+      cuop_cong: ['Ý này hôm trước anh cũng gợi ý rồi.', 'Để anh trình bày lại với sếp cho gọn.'],
+      gia_dinh: ['Nhớ ăn uống đàng hoàng.', 'Có gì khó thì cứ nói với nhà mình.']
     };
 
-    const defaultState = () => {
+    const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const initials = (name) => (name || 'WX').trim().split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase();
+
+    const makeDefaultState = () => {
       const chats = {};
       SEED_PEOPLE.forEach(p => {
         chats[p.id] = p.seed.map((text, i) => ({ id:`m_${p.id}_${i}`, sender:p.name, text, mine:false, reactions:{} }));
       });
       SEED_GROUPS.forEach(g => {
-        chats[g.id] = [{ id:`m_${g.id}_0`, sender:'Hệ thống', text:`Chào mừng vào ${g.name} — ${g.topic}`, mine:false, reactions:{} }];
+        chats[g.id] = [{ id:`m_${g.id}_0`, sender:'Hệ thống', text:`${g.name} — ${g.topic}`, mine:false, reactions:{} }];
       });
       return {
+        view: 'chat',
         activeId: SEED_PEOPLE[0].id,
         apiKey: '',
         cooldownUntil: 0,
+        people: SEED_PEOPLE,
+        groups: SEED_GROUPS,
         meta: {},
         chats,
-        groups: SEED_GROUPS,
-        recentReplies: {}
+        recentReplies: {},
+        moments: [
+          { id:'mom_1', author: ME.name, text:'Chốt xong nhịp đối soát chiều nay ở Thâm Quyến.', image:'', likes:3, liked:false }
+        ]
       };
     };
 
     let state = (() => {
       try {
+        const base = makeDefaultState();
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        const base = defaultState();
         return {
           ...base,
           ...saved,
+          people: Array.isArray(saved.people) && saved.people.length ? saved.people : base.people,
+          groups: Array.isArray(saved.groups) && saved.groups.length ? saved.groups : base.groups,
           meta: saved.meta || {},
           chats: { ...base.chats, ...(saved.chats || {}) },
-          groups: Array.isArray(saved.groups) && saved.groups.length ? saved.groups : base.groups,
-          recentReplies: saved.recentReplies || {}
+          recentReplies: saved.recentReplies || {},
+          moments: Array.isArray(saved.moments) ? saved.moments : base.moments
         };
-      } catch { return defaultState(); }
+      } catch { return makeDefaultState(); }
     })();
 
     const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    const allTargets = () => [...SEED_PEOPLE.map(p => ({ ...p, isGroup:false })), ...state.groups.map(g => ({ ...g, isGroup:true }))];
+    const allTargets = () => [
+      ...state.groups.map(g => ({ ...g, isGroup:true })),
+      ...state.people.map(p => ({ ...p, isGroup:false }))
+    ];
     const currentTarget = () => allTargets().find(t => t.id === state.activeId) || allTargets()[0];
-    const initials = (name) => (name || 'WX').trim().split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase();
-    const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-    function pickNonRepeatingReply(target) {
-      const pool = TONE_POOLS[target.tone] || ['Đã nhận tin.'];
-      const hist = state.recentReplies[target.id] || [];
-      const candidates = pool.filter(c => !hist.includes(c));
+    function pickFallback(person) {
+      const pool = TONE_POOLS[person.tone] || ['Đã nhận tin.'];
+      const hist = state.recentReplies[person.id] || [];
+      const candidates = pool.filter(x => !hist.includes(x));
       const list = candidates.length ? candidates : pool;
       const choice = list[Math.floor(Math.random() * list.length)];
-      state.recentReplies[target.id] = [...hist.slice(-2), choice];
-      return `${choice} (${target.pronoun})`;
+      state.recentReplies[person.id] = [...hist.slice(-2), choice];
+      return choice;
     }
 
     async function generateReply(target, userText) {
       if (target.isGroup) {
-        const memberId = target.members?.[Math.floor(Math.random() * target.members.length)];
-        const member = SEED_PEOPLE.find(p => p.id === memberId) || SEED_PEOPLE[0];
-        return { sender: member.name, text: pickNonRepeatingReply(member) };
+        const poolIds = (target.members || []).filter(id => id !== ME.id);
+        const pickId = poolIds[Math.floor(Math.random() * poolIds.length)] || state.people[0]?.id;
+        const member = state.people.find(p => p.id === pickId) || state.people[0];
+        return { sender: member.name, text: pickFallback(member) };
       }
       if (!state.apiKey || Date.now() < state.cooldownUntil) {
-        return { sender: target.name, text: pickNonRepeatingReply(target) };
+        return { sender: target.name, text: pickFallback(target) };
       }
       try {
-        const history = (state.chats[target.id] || []).slice(-6).map(m => `${m.mine ? 'Người dùng' : m.sender}: ${m.text || '[media]'}`).join('\n');
+        const hist = (state.chats[target.id] || []).slice(-6).map(m => `${m.mine ? ME.name : m.sender}: ${m.text || '[media]'}`).join('\n');
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{ role:'user', parts:[{ text:`Bạn là ${target.name} (${target.role}, sắc thái: ${target.tone}, xưng hô: ${target.pronoun}). Trả lời tự nhiên, ngắn gọn, không lặp lại câu cũ.\n${history}\nTin mới: ${userText}` }]}]
+            contents: [{ role:'user', parts:[{ text:`Bạn là ${target.name} (${target.role}, sắc thái: ${target.tone}, xưng hô: ${target.pronoun}). Trả lời tự nhiên, ngắn gọn, không lặp lại câu cũ.\n${hist}\nTin mới từ ${ME.name}: ${userText}` }]}]
           })
         });
         if (res.status === 429) {
           state.cooldownUntil = Date.now() + 60000;
           save();
-          document.getElementById('apiStatus').textContent = 'Dính 429 → tạm dùng fallback chống lặp 60s';
-          return { sender: target.name, text: pickNonRepeatingReply(target) };
+          document.getElementById('apiStatus').textContent = 'Dính 429 → fallback chống lặp 60s';
+          return { sender: target.name, text: pickFallback(target) };
         }
         const data = await res.json();
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (!text) return { sender: target.name, text: pickNonRepeatingReply(target) };
-        return { sender: target.name, text };
+        return { sender: target.name, text: text || pickFallback(target) };
       } catch {
-        return { sender: target.name, text: pickNonRepeatingReply(target) };
+        return { sender: target.name, text: pickFallback(target) };
       }
     }
 
-    function renderList() {
+    function switchView(v) {
+      state.view = v;
+      save();
+      document.querySelectorAll('.rail-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+      document.querySelectorAll('.page-view').forEach(p => p.classList.toggle('active', p.id === `view-${v}`));
+      renderAll();
+    }
+
+    function renderSidebar() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const box = document.getElementById('chatList');
+      const box = document.getElementById('sideList');
       box.innerHTML = '';
 
-      const renderSection = (label, items) => {
-        const filtered = items.filter(i => i.name.toLowerCase().includes(q));
-        if (!filtered.length) return;
+      const addSection = (label, items, isGroup) => {
+        const list = items.filter(i => i.name.toLowerCase().includes(q));
+        if (!list.length) return;
         const lbl = document.createElement('div');
         lbl.className = 'section-label';
         lbl.textContent = label;
         box.appendChild(lbl);
 
-        filtered.forEach(item => {
+        list.forEach(item => {
           const msgs = state.chats[item.id] || [];
           const last = msgs[msgs.length - 1];
           const row = document.createElement('div');
-          row.className = `row ${item.id === state.activeId ? 'active' : ''}`;
+          row.className = `row ${item.id === state.activeId && state.view === 'chat' ? 'active' : ''}`;
           row.innerHTML = `
-            <div class="avatar">${esc(initials(item.name))}</div>
+            <div class="avatar ${isGroup ? 'group' : ''}">${esc(initials(item.name))}</div>
             <div class="row-meta">
               <div class="row-title">${esc(state.meta[item.id]?.nick || item.name)}</div>
-              <div class="row-sub">${last ? `${esc(last.sender)}: ${esc(last.image ? '[Sticker/GIF]' : last.text)}` : 'Chưa có tin nhắn'}</div>
+              <div class="row-sub">${last ? `${esc(last.sender)}: ${esc(last.image ? '[Media]' : last.text)}` : 'Chưa có tin nhắn'}</div>
             </div>`;
-          row.onclick = () => { state.activeId = item.id; save(); renderAll(); };
+          row.onclick = () => { state.activeId = item.id; switchView('chat'); };
           box.appendChild(row);
         });
       };
 
-      renderSection('Nhóm & Dự án', state.groups);
-      renderSection('Nhân vật', SEED_PEOPLE);
+      addSection('Nhóm & dự án', state.groups, true);
+      addSection('Nhân vật', state.people, false);
     }
 
-    function renderMessages() {
+    function renderChat() {
       const target = currentTarget();
+      if (!target) return;
       const meta = state.meta[target.id] || {};
       document.getElementById('chatTitle').textContent = meta.nick || target.name;
       document.getElementById('chatSub').textContent = target.topic || target.role || '';
-      document.getElementById('toneBadge').textContent = target.isGroup ? 'Nhóm' : `${target.tone} · ${target.pronoun}`;
+      document.getElementById('btnEditChar').style.display = target.isGroup ? 'none' : '';
 
       const msgBox = document.getElementById('messages');
       msgBox.style.backgroundImage = meta.bg ? `url("${esc(meta.bg)}")` : 'none';
-      msgBox.style.backgroundSize = 'cover';
       msgBox.innerHTML = '';
 
-      const list = state.chats[target.id] || [];
-      list.forEach(m => {
+      (state.chats[target.id] || []).forEach(m => {
         const row = document.createElement('div');
         row.className = `msg-row ${m.mine ? 'me' : 'other'}`;
-        const content = m.image ? `<img src="${esc(m.image)}" alt="${esc(m.text || 'media')}" />` : esc(m.text);
-        row.innerHTML = `${!m.mine ? `<div class="msg-sender">${esc(m.sender)}</div>` : ''}<div class="bubble">${content}</div>`;
+        const body = m.image ? `<img src="${esc(m.image)}" alt="${esc(m.text || 'sticker')}" />` : esc(m.text);
+        row.innerHTML = `${!m.mine ? `<div class="msg-sender">${esc(m.sender)}</div>` : ''}<div class="bubble">${body}</div>`;
 
         if (!m.mine) {
           const bar = document.createElement('div');
           bar.className = 'react-bar';
           EMOJIS.forEach(em => {
-            const count = m.reactions?.[em] || 0;
+            const active = !!m.reactions?.[em];
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = `react-btn ${count ? 'active' : ''}`;
-            btn.textContent = count ? `${em} ${count}` : em;
+            btn.className = `react-btn ${active ? 'active' : ''}`;
+            btn.textContent = em;
             btn.onclick = () => {
               m.reactions = m.reactions || {};
-              m.reactions[em] = m.reactions[em] ? 0 : 1;
+              m.reactions[em] = active ? 0 : 1;
               save();
-              renderMessages();
+              renderChat();
             };
             bar.appendChild(btn);
           });
@@ -329,105 +753,210 @@
       msgBox.scrollTop = msgBox.scrollHeight;
     }
 
-    function renderAll() { renderList(); renderMessages(); }
+    function renderMoments() {
+      const box = document.getElementById('momentsList');
+      box.innerHTML = state.moments.map(m => `
+        <div class="card">
+          <strong>${esc(m.author)}</strong>
+          <div>${esc(m.text)}</div>
+          ${m.image ? `<img src="${esc(m.image)}" style="max-width:260px;border-radius:8px;" />` : ''}
+          <div class="card-row">
+            <button class="btn" type="button" onclick="window.__toggleLike('${m.id}')">${m.liked ? '♥' : '♡'} ${m.likes}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.__toggleLike = (id) => {
+      const item = state.moments.find(x => x.id === id);
+      if (!item) return;
+      item.liked = !item.liked;
+      item.likes += item.liked ? 1 : -1;
+      save();
+      renderMoments();
+    };
+
+    function renderContacts() {
+      const box = document.getElementById('contactsGrid');
+      box.innerHTML = '';
+      state.people.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card card-row';
+        card.innerHTML = `
+          <div><strong>${esc(p.name)}</strong><div class="sub">${esc(p.role)} · ${esc(p.pronoun)}</div></div>
+          <div class="header-actions">
+            <button class="btn" type="button">Nhắn tin</button>
+            <button class="btn" type="button">Sửa</button>
+          </div>`;
+        const [btnChat, btnEdit] = card.querySelectorAll('button');
+        btnChat.onclick = () => { state.activeId = p.id; switchView('chat'); };
+        btnEdit.onclick = () => openCharModal(p.id);
+        box.appendChild(card);
+      });
+    }
+
+    function renderGroups() {
+      const box = document.getElementById('groupsGrid');
+      box.innerHTML = '';
+      state.groups.forEach(g => {
+        const card = document.createElement('div');
+        card.className = 'card card-row';
+        card.innerHTML = `<div><strong>${esc(g.name)}</strong><div class="sub">${esc(g.topic)}</div></div>`;
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        btn.type = 'button';
+        btn.textContent = 'Mở nhóm';
+        btn.onclick = () => { state.activeId = g.id; switchView('chat'); };
+        card.appendChild(btn);
+        box.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderChat();
+      renderMoments();
+      renderContacts();
+      renderGroups();
+      document.getElementById('settingsKeyInput').value = state.apiKey || '';
+    }
 
     async function sendMessage(text, image = '') {
       const target = currentTarget();
       const clean = (text || '').trim();
       if (!clean && !image) return;
       state.chats[target.id] = state.chats[target.id] || [];
-      state.chats[target.id].push({ id:'m_'+Date.now(), sender:'Tôi', text: clean || (image ? 'Sticker/GIF' : ''), image, mine:true, reactions:{} });
+      state.chats[target.id].push({ id:'m_'+Date.now(), sender: ME.name, text: clean, image, mine:true, reactions:{} });
       save();
       renderAll();
 
       const delay = Number(document.getElementById('delaySelect').value || 1500);
       setTimeout(async () => {
-        const reply = await generateReply(target, clean || 'Gửi sticker/GIF');
-        state.chats[target.id].push({ id:'m_'+(Date.now()+1), sender:reply.sender, text:reply.text, mine:false, reactions:{} });
+        const reply = await generateReply(target, clean || '[Sticker/GIF]');
+        state.chats[target.id].push({ id:'m_'+(Date.now()+1), sender: reply.sender, text: reply.text, mine:false, reactions:{} });
         save();
         renderAll();
       }, delay);
     }
 
-    function openMediaPicker() {
-      document.getElementById('wxMediaPicker')?.remove();
-      let recent = [];
-      try { recent = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch {}
+    // Modal nhân vật
+    let editingCharId = null;
+    function openCharModal(id = null) {
+      editingCharId = id;
+      const p = state.people.find(x => x.id === id);
+      document.getElementById('charModalTitle').textContent = p ? `Tùy chỉnh: ${p.name}` : 'Thêm nhân vật mới';
+      document.getElementById('charName').value = p?.name || '';
+      document.getElementById('charRole').value = p?.role || '';
+      document.getElementById('charTone').value = p?.tone || 'chi_viec';
+      document.getElementById('charPronoun').value = p?.pronoun || 'tôi – cậu';
+      document.getElementById('charModal').style.display = 'flex';
+    }
+    document.getElementById('btnEditChar').onclick = () => {
+      const t = currentTarget();
+      if (t && !t.isGroup) openCharModal(t.id);
+    };
+    document.getElementById('btnAddChar').onclick = () => openCharModal(null);
+    document.getElementById('closeCharModal').onclick = () => document.getElementById('charModal').style.display = 'none';
+    document.getElementById('saveCharModal').onclick = () => {
+      const name = document.getElementById('charName').value.trim();
+      if (!name) return;
+      const role = document.getElementById('charRole').value.trim() || 'Đồng nghiệp';
+      const tone = document.getElementById('charTone').value;
+      const pronoun = document.getElementById('charPronoun').value.trim() || 'tôi – cậu';
+      if (editingCharId) {
+        const p = state.people.find(x => x.id === editingCharId);
+        if (p) Object.assign(p, { name, role, tone, pronoun });
+      } else {
+        const id = 'u_' + Date.now();
+        state.people.push({ id, name, role, tone, pronoun, seed: ['Chào bạn.'] });
+        state.chats[id] = [{ id:'m_'+Date.now(), sender: name, text: 'Chào bạn.', mine:false, reactions:{} }];
+        state.activeId = id;
+      }
+      save();
+      document.getElementById('charModal').style.display = 'none';
+      renderAll();
+    };
 
-      const wrap = document.createElement('div');
-      wrap.id = 'wxMediaPicker';
-      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:99;padding:14px;';
-      wrap.innerHTML = `
-        <div style="width:100%;max-width:460px;background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;max-height:82vh;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>Sticker & GIF</strong>
-            <button id="wxMpClose" type="button" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button data-tab="sticker" class="wxMpTab" type="button" style="padding:6px 10px;border-radius:6px;border:1px solid #07c160;background:#ecfdf5;font-weight:700;cursor:pointer;">Sticker (${STICKER_PACK.length})</button>
-            <button data-tab="gif" class="wxMpTab" type="button" style="padding:6px 10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;">GIF (${GIF_PACK.length})</button>
-            <button data-tab="recent" class="wxMpTab" type="button" style="padding:6px 10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;">Gần đây (${recent.length})</button>
-          </div>
-          <div id="wxMpGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow-y:auto;padding:2px;"></div>
-          <div style="display:flex;gap:6px;">
-            <input id="wxMpUrl" type="url" placeholder="Hoặc dán link GIF/Sticker (.gif, .png, .webp)..." style="flex:1;padding:8px 10px;border:1px solid #e5e7eb;border-radius:6px;" />
-            <button id="wxMpSendUrl" type="button" style="padding:8px 12px;border:none;border-radius:6px;background:#07c160;color:#fff;font-weight:600;cursor:pointer;">Gửi</button>
-          </div>
-        </div>`;
-      document.body.appendChild(wrap);
-
-      const grid = wrap.querySelector('#wxMpGrid');
-      const close = () => wrap.remove();
-      wrap.querySelector('#wxMpClose').onclick = close;
-      wrap.onclick = (e) => { if (e.target === wrap) close(); };
-
-      const choose = (item) => {
-        const next = [item, ...recent.filter(x => x.url !== item.url)].slice(0, 9);
-        localStorage.setItem(RECENT_KEY, JSON.stringify(next));
-        close();
-        window.dispatchEvent(new CustomEvent('wx:send-media', { detail: { url: item.url, label: item.label || 'Media' } }));
-      };
-
-      const renderTab = (tab) => {
-        wrap.querySelectorAll('.wxMpTab').forEach(b => {
-          const active = b.dataset.tab === tab;
-          b.style.borderColor = active ? '#07c160' : '#e5e7eb';
-          b.style.background = active ? '#ecfdf5' : '#fff';
-          b.style.fontWeight = active ? '700' : '400';
-        });
-        const list = tab === 'sticker' ? STICKER_PACK : tab === 'gif' ? GIF_PACK : recent;
-        if (!list.length) {
-          grid.innerHTML = '<div style="grid-column:1/-1;color:#6b7280;font-size:12px;text-align:center;padding:18px;">Chưa có mục nào đã dùng.</div>';
-          return;
-        }
-        grid.innerHTML = '';
+    // Modal Sticker / GIF
+    let activeMediaTab = 'messenger';
+    function openMediaModal() {
+      const tabsBox = document.getElementById('mediaTabs');
+      const grid = document.getElementById('mediaGrid');
+      const labels = { messenger:'Messenger', ig:'IG', zalo:'Zalo', gif:'GIF', recent:'Gần đây' };
+      tabsBox.innerHTML = '';
+      Object.keys(labels).forEach(k => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn ${activeMediaTab === k ? 'btn-dark' : ''}`;
+        b.textContent = labels[k];
+        b.onclick = () => { activeMediaTab = k; renderMediaGrid(); };
+        tabsBox.appendChild(b);
+      });
+      const renderMediaGrid = () => {
+        let recent = [];
+        try { recent = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch {}
+        const list = activeMediaTab === 'recent' ? recent : (MEDIA_PACKS[activeMediaTab] || []);
+        grid.innerHTML = list.length ? '' : '<div class="sub" style="grid-column:1/-1;text-align:center;padding:12px;">Chưa có mục gần đây.</div>';
         list.forEach(item => {
           const card = document.createElement('button');
           card.type = 'button';
-          card.style.cssText = 'border:1px solid #e5e7eb;border-radius:8px;padding:6px;background:#fafafa;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;';
-          card.innerHTML = `
-            <img src="${esc(item.url)}" alt="${esc(item.label)}" style="width:76px;height:76px;object-fit:contain;border-radius:6px;" onerror="this.style.opacity='.35'" />
-            <span style="font-size:11px;font-weight:600;color:#111827;text-align:center;line-height:1.2;">${esc(item.label)}</span>
-            <span style="font-size:10px;color:#6b7280;">${esc(item.tag || '')}</span>`;
-          card.onclick = () => choose(item);
+          card.className = 'media-card';
+          card.innerHTML = `<img src="${esc(item.url)}" alt="${esc(item.label)}" /><span style="font-size:11px;font-weight:600;">${esc(item.label)}</span>`;
+          card.onclick = () => {
+            const next = [item, ...recent.filter(x => x.url !== item.url)].slice(0, 9);
+            localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+            document.getElementById('mediaModal').style.display = 'none';
+            sendMessage('', item.url);
+          };
           grid.appendChild(card);
         });
       };
-
-      wrap.querySelectorAll('.wxMpTab').forEach(b => b.onclick = () => renderTab(b.dataset.tab));
-      wrap.querySelector('#wxMpSendUrl').onclick = () => {
-        const url = (wrap.querySelector('#wxMpUrl').value || '').trim();
-        if (!url) return;
-        choose({ label: 'Link tùy chỉnh', url, tag: 'URL' });
-      };
-      renderTab('sticker');
+      renderMediaGrid();
+      document.getElementById('mediaModal').style.display = 'flex';
     }
+    document.getElementById('btnMedia').onclick = openMediaModal;
+    document.getElementById('closeMedia').onclick = () => document.getElementById('mediaModal').style.display = 'none';
+    document.getElementById('sendCustomMedia').onclick = () => {
+      const url = document.getElementById('customMediaUrl').value.trim();
+      if (!url) return;
+      document.getElementById('mediaModal').style.display = 'none';
+      document.getElementById('customMediaUrl').value = '';
+      sendMessage('', url);
+    };
 
-    window.addEventListener('wx:send-media', (e) => {
-      const { url, label } = e.detail || {};
-      if (url) sendMessage(label || '', url);
-    });
+    // Biệt danh & nền
+    document.getElementById('btnStyle').onclick = () => {
+      const m = state.meta[state.activeId] || {};
+      document.getElementById('nickInput').value = m.nick || '';
+      document.getElementById('bgInput').value = m.bg || '';
+      document.getElementById('styleModal').style.display = 'flex';
+    };
+    document.getElementById('cancelStyle').onclick = () => document.getElementById('styleModal').style.display = 'none';
+    document.getElementById('saveStyle').onclick = () => {
+      state.meta[state.activeId] = {
+        nick: document.getElementById('nickInput').value.trim(),
+        bg: document.getElementById('bgInput').value.trim()
+      };
+      save();
+      document.getElementById('styleModal').style.display = 'none';
+      renderAll();
+    };
 
+    // Tạo nhóm
+    const createGroup = () => {
+      const name = prompt('Tên nhóm mới:');
+      if (!name) return;
+      const id = 'g_' + Date.now();
+      state.groups.unshift({ id, name: name.trim(), topic:'Nhóm mới', members:['u_me', ...state.people.slice(0,2).map(p=>p.id)] });
+      state.chats[id] = [{ id:'m_'+Date.now(), sender:'Hệ thống', text:`Đã tạo nhóm ${name.trim()}`, mine:false, reactions:{} }];
+      state.activeId = id;
+      save();
+      switchView('chat');
+    };
+    document.getElementById('btnQuickAdd').onclick = createGroup;
+    document.getElementById('btnAddGroup').onclick = createGroup;
+
+    // Gửi tin
     document.getElementById('btnSend').onclick = () => {
       const inp = document.getElementById('msgInput');
       sendMessage(inp.value);
@@ -436,47 +965,41 @@
     document.getElementById('msgInput').onkeydown = (e) => {
       if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btnSend').click(); }
     };
-    document.getElementById('searchInput').oninput = renderList;
+    document.getElementById('searchInput').oninput = renderSidebar;
 
-    document.getElementById('btnNewGroup').onclick = () => {
-      const name = prompt('Tên nhóm mới:');
-      if (!name) return;
-      const id = 'g_' + Date.now();
-      state.groups.unshift({ id, name: name.trim(), topic:'Nhóm tạo mới', members:['u_ota','u_ct'] });
-      state.chats[id] = [{ id:'m_'+Date.now(), sender:'Hệ thống', text:`Đã tạo nhóm ${name.trim()}`, mine:false, reactions:{} }];
-      state.activeId = id;
+    // Moments
+    document.getElementById('btnPostMoment').onclick = () => {
+      const text = document.getElementById('momentText').value.trim();
+      const image = document.getElementById('momentImg').value.trim();
+      if (!text && !image) return;
+      state.moments.unshift({ id:'mom_'+Date.now(), author: ME.name, text, image, likes:0, liked:false });
+      document.getElementById('momentText').value = '';
+      document.getElementById('momentImg').value = '';
       save();
-      renderAll();
+      renderMoments();
     };
 
-    document.getElementById('btnGif').onclick = openMediaPicker;
-
-    document.getElementById('btnKey').onclick = () => {
-      const k = prompt('Dán Gemini API Key (để trống = chạy offline chống lặp):', state.apiKey || '');
-      if (k === null) return;
-      state.apiKey = k.trim();
+    // API Key & Reset
+    const applyKey = (k) => {
+      state.apiKey = (k || '').trim();
       state.cooldownUntil = 0;
       save();
       document.getElementById('apiStatus').textContent = state.apiKey ? 'Chế độ: Gemini API + fallback 429' : 'Chế độ: Offline chống lặp';
     };
-
-    const modal = document.getElementById('styleModal');
-    document.getElementById('btnStyle').onclick = () => {
-      const m = state.meta[state.activeId] || {};
-      document.getElementById('nickInput').value = m.nick || '';
-      document.getElementById('bgInput').value = m.bg || '';
-      modal.style.display = 'flex';
+    document.getElementById('btnKey').onclick = () => {
+      const k = prompt('Dán Gemini API Key (để trống = offline chống lặp):', state.apiKey || '');
+      if (k !== null) applyKey(k);
     };
-    document.getElementById('cancelStyle').onclick = () => modal.style.display = 'none';
-    document.getElementById('saveStyle').onclick = () => {
-      state.meta[state.activeId] = {
-        nick: document.getElementById('nickInput').value.trim(),
-        bg: document.getElementById('bgInput').value.trim()
-      };
-      modal.style.display = 'none';
-      save();
+    document.getElementById('btnSaveSettingsKey').onclick = () => applyKey(document.getElementById('settingsKeyInput').value);
+    document.getElementById('btnResetData').onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = makeDefaultState();
       renderAll();
     };
+
+    document.querySelectorAll('.rail-btn[data-view]').forEach(b => {
+      b.onclick = () => switchView(b.dataset.view);
+    });
 
     renderAll();
   })();
