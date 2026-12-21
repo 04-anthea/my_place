@@ -6,18 +6,17 @@
   <title>Workspace — Ôn Tĩnh Âm</title>
   <style>
     :root {
-      --rail: #121212;
-      --rail-hover: #242424;
-      --rail-active: #333333;
-      --bg: #f3f3f3;
+      --rail: #161616;
+      --rail-hover: #262626;
+      --rail-active: #343434;
+      --bg: #f5f5f5;
       --surface: #ffffff;
       --panel: #fafafa;
-      --border: #e2e2e2;
+      --border: #e5e5e5;
       --text: #111111;
       --muted: #666666;
-      --bubble-me: #1a1a1a;
-      --bubble-me-text: #ffffff;
-      --bubble-other: #ffffff;
+      --me-bg: #181818;
+      --me-text: #ffffff;
     }
     * { box-sizing: border-box; }
     body {
@@ -30,9 +29,9 @@
       overflow: hidden;
     }
 
-    /* Thanh menu dọc */
+    /* Thanh điều hướng trái */
     .rail {
-      width: 62px;
+      width: 60px;
       background: var(--rail);
       color: #d4d4d4;
       display: flex;
@@ -43,8 +42,8 @@
       flex-shrink: 0;
     }
     .me-avatar {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: #ffffff;
       color: #111111;
@@ -54,15 +53,14 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 8px;
-      border: 1px solid #444;
     }
     .rail-btn {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 10px;
       border: none;
       background: transparent;
-      color: #b3b3b3;
+      color: #b5b5b5;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -75,10 +73,10 @@
     .rail-btn.active { background: var(--rail-active); color: #fff; }
     .rail-spacer { flex: 1; }
 
-    /* Sidebar */
+    /* Sidebar danh sách */
     .sidebar {
-      width: 308px;
-      min-width: 245px;
+      width: 300px;
+      min-width: 240px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       display: flex;
@@ -99,28 +97,14 @@
       color: var(--text);
       outline: none;
     }
-    .btn {
-      padding: 7px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--text);
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .btn:hover { background: #efefef; }
-    .btn-dark { background: #141414; color: #fff; border-color: #141414; }
-    .btn-dark:hover { background: #2c2c2c; }
-
     .list-scroll { flex: 1; overflow-y: auto; }
     .section-label {
-      padding: 9px 12px 4px;
+      padding: 10px 12px 4px;
       font-size: 11px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: .05em;
+      letter-spacing: .04em;
     }
     .row {
       display: flex;
@@ -130,8 +114,8 @@
       border-bottom: 1px solid #f2f2f2;
       align-items: center;
     }
-    .row:hover { background: #f7f7f7; }
-    .row.active { background: #e9e9e9; }
+    .row:hover { background: #f8f8f8; }
+    .row.active { background: #ececec; }
     .avatar {
       width: 38px;
       height: 38px;
@@ -145,17 +129,37 @@
       font-size: 12px;
       flex-shrink: 0;
     }
-    .avatar.group { background: #555; }
+    .avatar.group { background: #5a5a5a; }
     .row-meta { min-width: 0; flex: 1; }
     .row-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .row-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 
+    /* Nút chung */
+    .btn {
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn:hover { background: #efefef; }
+    .btn-dark { background: #141414; color: #fff; border-color: #141414; }
+    .btn-dark:hover { background: #2c2c2c; }
+    .sub { font-size: 12px; color: var(--muted); }
+
     /* Khung chính */
     .main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg); }
+    .page-view { flex: 1; overflow-y: auto; padding: 18px 22px; display: none; flex-direction: column; gap: 14px; }
+    .page-view.active { display: flex; }
+
+    /* Chat */
     .header {
       min-height: 58px;
       padding: 8px 16px;
-      background: var(--panel);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -164,8 +168,6 @@
       flex-wrap: wrap;
     }
     .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .sub { font-size: 12px; color: var(--muted); }
-
     .messages {
       flex: 1;
       overflow-y: auto;
@@ -183,18 +185,18 @@
     .bubble {
       padding: 9px 13px;
       border-radius: 10px;
-      background: var(--bubble-other);
-      border: 1px solid #e5e5e5;
+      background: var(--surface);
+      border: 1px solid var(--border);
       font-size: 14px;
       line-height: 1.45;
       word-break: break-word;
     }
-    .msg-row.me .bubble { background: var(--bubble-me); color: var(--bubble-me-text); border-color: var(--bubble-me); }
+    .msg-row.me .bubble { background: var(--me-bg); color: var(--me-text); border-color: var(--me-bg); }
     .bubble img { max-width: 200px; max-height: 200px; border-radius: 8px; display: block; object-fit: contain; }
-    .react-bar { display: flex; gap: 4px; margin-top: 4px; opacity: .5; transition: .15s; flex-wrap: wrap; }
+    .react-bar { display: flex; gap: 4px; margin-top: 4px; opacity: .55; transition: .15s; flex-wrap: wrap; }
     .msg-row:hover .react-bar { opacity: 1; }
     .react-btn {
-      border: 1px solid #dcdcdc;
+      border: 1px solid var(--border);
       background: #fff;
       color: #111;
       border-radius: 999px;
@@ -203,9 +205,8 @@
       cursor: pointer;
     }
     .react-btn.active { background: #141414; color: #fff; border-color: #141414; }
-
     .composer {
-      background: var(--panel);
+      background: var(--surface);
       border-top: 1px solid var(--border);
       padding: 10px 14px;
       display: flex;
@@ -219,106 +220,121 @@
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: #fff;
+      background: var(--panel);
       color: var(--text);
     }
 
-    /* Các trang phụ */
-    .page-view { flex: 1; overflow-y: auto; padding: 20px; display: none; flex-direction: column; gap: 14px; }
-    .page-view.active { display: flex; }
+    /* Giao diện Vòng bạn bè sáng, sạch, gọn */
+    .moments-wrap {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 28px;
+    }
     .card {
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .card-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-
-    /* Vòng bạn bè (WeChat Moments mono) */
-    .moments-wrap {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding-bottom: 32px;
+    .profile-head {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
     }
-    .wx-cover-hero {
-      position: relative;
-      height: 220px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #121212 0%, #2d2d2d 60%, #484848 100%);
+    .cover-strip {
+      height: 118px;
+      background: #202020;
       background-size: cover;
       background-position: center;
-      margin-bottom: 26px;
-      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 10px 12px;
     }
-    .wx-cover-actions { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; }
-    .wx-cover-owner { position: absolute; right: 20px; bottom: -28px; display: flex; align-items: flex-end; gap: 12px; }
-    .wx-cover-owner .name {
-      color: #fff;
-      font-weight: 700;
-      font-size: 16px;
-      text-shadow: 0 1px 6px rgba(0,0,0,.78);
-      padding-bottom: 34px;
+    .profile-bar {
+      padding: 0 16px 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: -26px;
     }
-    .wx-cover-owner .avatar-lg {
-      width: 72px;
-      height: 72px;
-      border-radius: 12px;
-      background: #111;
+    .profile-identity { display: flex; align-items: flex-end; gap: 12px; }
+    .profile-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      background: #141414;
       color: #fff;
-      border: 2px solid #fff;
+      border: 3px solid #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 20px;
-      box-shadow: 0 4px 14px rgba(0,0,0,.18);
-    }
-    .wx-feed-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; }
-    .wx-feed-item { display: flex; gap: 12px; padding: 14px 4px; border-bottom: 1px solid var(--border); }
-    .wx-feed-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      background: #1f1f1f;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 18px;
       flex-shrink: 0;
     }
-    .wx-feed-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-    .wx-feed-author { font-weight: 700; font-size: 14px; color: #111; }
-    .wx-feed-text { font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
-    .wx-feed-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-    .wx-tag { font-size: 11px; color: #444; background: #e8e8e8; padding: 2px 8px; border-radius: 999px; }
-    .wx-photo-grid { display: grid; gap: 6px; margin-top: 2px; max-width: 420px; }
-    .wx-photo-grid.count-1 { grid-template-columns: 1fr; max-width: 300px; }
-    .wx-photo-grid.count-2, .wx-photo-grid.count-4 { grid-template-columns: repeat(2, 1fr); }
-    .wx-photo-grid.count-3 { grid-template-columns: repeat(3, 1fr); }
-    .wx-photo-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); background: #fff; }
-    .wx-feed-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .wx-feed-actions { display: flex; gap: 6px; align-items: center; }
-    .wx-bubble-panel { background: #e9e9e9; border-radius: 8px; padding: 8px 10px; margin-top: 4px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
-    .wx-like-line { font-weight: 600; color: #222; border-bottom: 1px solid #d8d8d8; padding-bottom: 5px; }
-    .wx-comment-row { line-height: 1.4; color: #222; }
-    .comment-form { display: flex; gap: 6px; margin-top: 2px; }
-    .comment-form input { flex: 1; padding: 6px 9px; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-size: 12px; }
+    .composer-box textarea, .composer-box input[type="text"], .composer-box input[type="url"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+    .moment-post {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+    }
+    .moment-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+    .moment-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag { font-size: 11px; color: #444; background: #f0f0f0; padding: 2px 8px; border-radius: 999px; }
+    .photo-grid { display: grid; gap: 6px; max-width: 400px; }
+    .photo-grid.c1 { grid-template-columns: 1fr; max-width: 280px; }
+    .photo-grid.c2, .photo-grid.c4 { grid-template-columns: repeat(2, 1fr); }
+    .photo-grid.c3 { grid-template-columns: repeat(3, 1fr); }
+    .photo-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+    .comment-box {
+      background: var(--panel);
+      border: 1px solid #ececec;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+    .comment-form { display: flex; gap: 6px; }
+    .comment-form input {
+      flex: 1;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 12px;
+    }
 
     /* Modal */
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,.5);
+      background: rgba(0,0,0,.45);
       display: none;
       align-items: center;
       justify-content: center;
@@ -327,7 +343,7 @@
     }
     .modal {
       width: 100%;
-      max-width: 480px;
+      max-width: 470px;
       background: #fff;
       border-radius: 12px;
       padding: 18px;
@@ -344,7 +360,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px;
-      background: #fafafa;
+      background: var(--panel);
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -352,14 +368,14 @@
       gap: 4px;
     }
     .media-card:hover { border-color: #141414; }
-    .media-card img { width: 74px; height: 74px; object-fit: contain; border-radius: 6px; }
+    .media-card img { width: 70px; height: 70px; object-fit: contain; }
   </style>
 </head>
 <body>
   <nav class="rail">
     <div class="me-avatar" title="Ôn Tĩnh Âm">ÔT</div>
-    <button class="rail-btn active" data-view="chat" type="button">💬<span>Chat</span></button>
-    <button class="rail-btn" data-view="moments" type="button">◔<span>Moments</span></button>
+    <button class="rail-btn" data-view="chat" type="button">💬<span>Chat</span></button>
+    <button class="rail-btn active" data-view="moments" type="button">◔<span>Moments</span></button>
     <button class="rail-btn" data-view="contacts" type="button">👤<span>Danh bạ</span></button>
     <button class="rail-btn" data-view="groups" type="button">👥<span>Nhóm</span></button>
     <div class="rail-spacer"></div>
@@ -376,7 +392,7 @@
 
   <section class="main">
     <!-- Chat -->
-    <div id="view-chat" class="page-view active" style="padding:0;gap:0;">
+    <div id="view-chat" class="page-view" style="padding:0;gap:0;">
       <header class="header">
         <div>
           <div id="chatTitle" style="font-weight:700;font-size:15px;">Chọn cuộc trò chuyện</div>
@@ -410,30 +426,43 @@
       </div>
     </div>
 
-    <!-- Moments -->
-    <div id="view-moments" class="page-view">
+    <!-- Moments (giao diện sáng, ô đăng status ngay trên feed) -->
+    <div id="view-moments" class="page-view active">
       <div class="moments-wrap">
-        <div id="profileBanner" class="wx-cover-hero">
-          <div class="wx-cover-actions">
-            <button id="btnOpenComposer" class="btn btn-dark" type="button">📷 Đăng status</button>
+        <div class="profile-head">
+          <div id="coverStrip" class="cover-strip">
             <button id="btnEditCover" class="btn" type="button">Đổi ảnh bìa</button>
           </div>
-          <div class="wx-cover-owner">
-            <div class="name">Ôn Tĩnh Âm</div>
-            <div class="avatar-lg">ÔT</div>
+          <div class="profile-bar">
+            <div class="profile-identity">
+              <div class="profile-avatar">ÔT</div>
+              <div>
+                <div style="font-size:17px;font-weight:700;">Ôn Tĩnh Âm</div>
+                <div class="sub">Trưởng nhóm KH tài chính · Tencent Cloud Thâm Quyến</div>
+              </div>
+            </div>
+            <div id="profileStats" class="sub"></div>
           </div>
         </div>
 
-        <div class="wx-feed-toolbar">
-          <div class="filter-bar">
-            <button class="btn btn-dark" data-mfilter="all" type="button">Tất cả</button>
-            <button class="btn" data-mfilter="mine" type="button">Của tôi</button>
-            <button class="btn" data-mfilter="friends" type="button">Bạn bè & đồng nghiệp</button>
+        <div class="card composer-box">
+          <strong>Đăng status mới (Ôn Tĩnh Âm)</strong>
+          <textarea id="momentText" rows="2" placeholder="Chia sẻ cập nhật công việc hoặc đời sống..."></textarea>
+          <input id="momentTags" type="text" placeholder="Nhãn (tùy chọn, vd: Thâm Quyến, SLA)" />
+          <div class="card-row">
+            <input id="momentImg" type="url" placeholder="Link ảnh/GIF (cách nhau dấu phẩy nếu nhiều ảnh)" style="flex:1;min-width:220px;" />
+            <button id="btnMomentSticker" class="btn" type="button">Sticker/GIF</button>
+            <button id="btnPostMoment" class="btn btn-dark" type="button">Đăng</button>
           </div>
-          <div id="profileStats" class="sub"></div>
         </div>
 
-        <div id="momentsList"></div>
+        <div class="filter-bar">
+          <button class="btn btn-dark" data-mfilter="all" type="button">Tất cả</button>
+          <button class="btn" data-mfilter="mine" type="button">Của tôi</button>
+          <button class="btn" data-mfilter="friends" type="button">Bạn bè & đồng nghiệp</button>
+        </div>
+
+        <div id="momentsList" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
     </div>
 
@@ -471,31 +500,12 @@
       <div class="card">
         <strong>Dữ liệu cục bộ</strong>
         <div class="card-row">
-          <span class="sub">Xóa cache v7 để khôi phục dữ liệu gốc.</span>
+          <span class="sub">Xóa cache v8 để khôi phục dữ liệu gốc.</span>
           <button id="btnResetData" class="btn" type="button">Reset dữ liệu</button>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Popup đăng status -->
-  <div id="momentComposerModal" class="backdrop">
-    <div class="modal">
-      <div class="card-row">
-        <strong>Đăng status lên Vòng bạn bè</strong>
-        <button id="closeComposer" class="btn" type="button">✕</button>
-      </div>
-      <textarea id="momentText" rows="4" placeholder="Ôn Tĩnh Âm đang nghĩ gì..."></textarea>
-      <input id="momentTags" type="text" placeholder="Nhãn (vd: Thâm Quyến, SLA, Đời sống)" />
-      <div class="input-row">
-        <input id="momentImg" type="url" placeholder="Link ảnh/GIF (cách nhau dấu phẩy nếu nhiều ảnh)" />
-        <button id="btnMomentSticker" class="btn" type="button">Sticker/GIF</button>
-      </div>
-      <div class="card-row" style="justify-content:flex-end;">
-        <button id="btnPostMoment" class="btn btn-dark" type="button">Đăng bài</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Modal Nhân vật -->
   <div id="charModal" class="backdrop">
@@ -523,7 +533,7 @@
           <option value="gia_dinh">Gia đình</option>
         </select>
       </label>
-      <label>Xưng hô (dùng cho prompt AI & fallback) <input id="charPronoun" type="text" placeholder="vd: tôi – cậu / anh – em" /></label>
+      <label>Xưng hô <input id="charPronoun" type="text" placeholder="vd: tôi – cậu / anh – em" /></label>
       <div class="card-row" style="justify-content:flex-end;">
         <button id="closeCharModal" class="btn" type="button">Hủy</button>
         <button id="saveCharModal" class="btn btn-dark" type="button">Lưu</button>
@@ -562,8 +572,8 @@
 
   <script>
   (() => {
-    const STORAGE_KEY = 'wx_mono_v7';
-    const RECENT_KEY = 'wx_mono_recent_v7';
+    const STORAGE_KEY = 'wx_mono_v8';
+    const RECENT_KEY = 'wx_mono_recent_v8';
     const ME = { id: 'u_me', name: 'Ôn Tĩnh Âm', role: 'Trưởng nhóm KH tài chính' };
     const EMOJIS = ['❤️','😂','😮','😢','👍','🔥'];
 
@@ -854,45 +864,40 @@
     }
 
     function renderMoments() {
-      const banner = document.getElementById('profileBanner');
-      banner.style.backgroundImage = state.coverUrl ? `url("${esc(state.coverUrl)}")` : 'linear-gradient(135deg, #121212 0%, #2d2d2d 60%, #484848 100%)';
+      const strip = document.getElementById('coverStrip');
+      strip.style.backgroundImage = state.coverUrl ? `url("${esc(state.coverUrl)}")` : 'none';
       const mineCount = state.moments.filter(x => x.authorId === ME.id).length;
-      document.getElementById('profileStats').textContent = `${state.moments.length} bài · ${mineCount} của bạn`;
+      document.getElementById('profileStats').textContent = `${state.moments.length} bài · ${mineCount} của bạn · ${state.people.length} liên hệ`;
       document.querySelectorAll('[data-mfilter]').forEach(btn => btn.classList.toggle('btn-dark', btn.dataset.mfilter === state.momentsFilter));
       const list = state.moments.filter(m => state.momentsFilter === 'mine' ? m.authorId === ME.id : state.momentsFilter === 'friends' ? m.authorId !== ME.id : true);
       const box = document.getElementById('momentsList');
       if (!list.length) { box.innerHTML = '<div class="card sub" style="text-align:center;">Chưa có status nào trong mục này.</div>'; return; }
       box.innerHTML = list.map(m => {
         const imgs = Array.isArray(m.images) ? m.images : (m.image ? String(m.image).split(',').map(s => s.trim()).filter(Boolean) : []);
-        const photosHtml = imgs.length ? `<div class="wx-photo-grid count-${Math.min(imgs.length,4)}">${imgs.slice(0,4).map(u => `<img src="${esc(u)}" alt="moment" />`).join('')}</div>` : '';
+        const photosHtml = imgs.length ? `<div class="photo-grid c${Math.min(imgs.length,4)}">${imgs.slice(0,4).map(u => `<img src="${esc(u)}" alt="moment" />`).join('')}</div>` : '';
         const tags = Array.isArray(m.tags) ? m.tags : [];
-        const tagsHtml = tags.length ? `<div class="wx-feed-tags">${tags.map(t => `<span class="wx-tag">#${esc(t)}</span>`).join('')}</div>` : '';
+        const tagsHtml = tags.length ? `<div class="moment-tags">${tags.map(t => `<span class="tag">#${esc(t)}</span>`).join('')}</div>` : '';
         const comments = m.comments || [];
-        const panelHtml = (m.likes > 0 || comments.length > 0) ? `
-          <div class="wx-bubble-panel">
-            ${m.likes > 0 ? `<div class="wx-like-line">♥ ${m.likes} lượt thích${m.liked ? ' (có bạn)' : ''}</div>` : ''}
-            ${comments.map(c => `<div class="wx-comment-row"><strong>${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join('')}
-          </div>` : '';
         return `
-          <article class="wx-feed-item">
-            <div class="wx-feed-avatar">${esc(initials(m.author))}</div>
-            <div class="wx-feed-main">
-              <div class="wx-feed-author">${esc(m.author)}</div>
-              ${m.text ? `<div class="wx-feed-text">${esc(m.text)}</div>` : ''}
-              ${tagsHtml}${photosHtml}
-              <div class="wx-feed-meta">
-                <span>${esc(m.time || 'Vừa xong')}${m.role ? ` · ${esc(m.role)}` : ''}</span>
-                <div class="wx-feed-actions">
-                  <button class="btn ${m.liked ? 'btn-dark' : ''}" type="button" onclick="window.__toggleLike('${m.id}')">♥ ${m.likes}</button>
-                  <button class="btn" type="button" onclick="window.__focusComment('${m.id}')">Bình luận</button>
-                  ${m.authorId === ME.id ? `<button class="btn" type="button" onclick="window.__delMoment('${m.id}')">Xóa</button>` : ''}
-                </div>
+          <article class="moment-post">
+            <div class="avatar">${esc(initials(m.author))}</div>
+            <div class="moment-body">
+              <div class="card-row">
+                <div><strong>${esc(m.author)}</strong> <span class="sub">· ${esc(m.role || '')} · ${esc(m.time || '')}</span></div>
+                ${m.authorId === ME.id ? `<button class="btn" type="button" onclick="window.__delMoment('${m.id}')">Xóa</button>` : ''}
               </div>
-              ${panelHtml}
-              <form id="cmt_form_${m.id}" class="comment-form" onsubmit="window.__addComment(event,'${m.id}')">
-                <input type="text" placeholder="Bình luận..." required />
-                <button class="btn" type="submit">Gửi</button>
-              </form>
+              ${m.text ? `<div style="font-size:14px;line-height:1.5;white-space:pre-wrap;">${esc(m.text)}</div>` : ''}
+              ${tagsHtml}${photosHtml}
+              <div class="card-row">
+                <button class="btn ${m.liked ? 'btn-dark' : ''}" type="button" onclick="window.__toggleLike('${m.id}')">♥ ${m.likes}</button>
+              </div>
+              <div class="comment-box">
+                ${comments.map(c => `<div><strong>${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join('')}
+                <form class="comment-form" onsubmit="window.__addComment(event,'${m.id}')">
+                  <input type="text" placeholder="Bình luận với tư cách Ôn Tĩnh Âm..." required />
+                  <button class="btn" type="submit">Gửi</button>
+                </form>
+              </div>
             </div>
           </article>`;
       }).join('');
@@ -900,7 +905,6 @@
 
     window.__toggleLike = (id) => { const x = state.moments.find(m => m.id === id); if (!x) return; x.liked = !x.liked; x.likes += x.liked ? 1 : -1; save(); renderMoments(); };
     window.__delMoment = (id) => { state.moments = state.moments.filter(m => m.id !== id); save(); renderMoments(); };
-    window.__focusComment = (id) => document.querySelector(`#cmt_form_${id} input`)?.focus();
     window.__addComment = (e, id) => {
       e.preventDefault();
       const inp = e.target.querySelector('input');
@@ -989,7 +993,7 @@
       save(); document.getElementById('charModal').style.display = 'none'; renderAll();
     };
 
-    // Gợi ý rep theo quan hệ
+    // Gợi ý rep
     document.getElementById('btnSuggestRep').onclick = () => {
       const t = currentTarget();
       if (!t || t.isGroup) return;
@@ -1072,9 +1076,7 @@
     document.getElementById('msgInput').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btnSend').click(); } };
     document.getElementById('searchInput').oninput = renderSidebar;
 
-    // Moments composer
-    document.getElementById('btnOpenComposer').onclick = () => { document.getElementById('momentComposerModal').style.display = 'flex'; document.getElementById('momentText').focus(); };
-    document.getElementById('closeComposer').onclick = () => document.getElementById('momentComposerModal').style.display = 'none';
+    // Moments
     document.getElementById('btnEditCover').onclick = () => { const url = prompt('Dán link ảnh bìa (để trống để bỏ):', state.coverUrl || ''); if (url === null) return; state.coverUrl = url.trim(); save(); renderMoments(); };
     document.querySelectorAll('[data-mfilter]').forEach(btn => btn.onclick = () => { state.momentsFilter = btn.dataset.mfilter; save(); renderMoments(); });
     document.getElementById('btnPostMoment').onclick = () => {
@@ -1085,7 +1087,6 @@
       if (!text && !images.length) return;
       state.moments.unshift({ id:'mom_'+Date.now(), authorId:ME.id, author:ME.name, role:ME.role, time:'Vừa xong', tags, text, images, likes:0, liked:false, comments:[] });
       document.getElementById('momentText').value = ''; document.getElementById('momentImg').value = ''; document.getElementById('momentTags').value = '';
-      document.getElementById('momentComposerModal').style.display = 'none';
       save(); renderMoments();
     };
 
